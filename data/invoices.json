@@ -1,0 +1,6 @@
+[
+  {"number": "INV-101", "vendor": "Meera Textiles",  "amount": 18500},
+  {"number": "INV-102", "vendor": "Swift Couriers",  "amount": 4200},
+  {"number": "INV-103", "vendor": "Print House",     "amount": 7300},
+  {"number": "INV-102", "vendor": "Swift Couriers",  "amount": 4200}
+]

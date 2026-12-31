@@ -1,0 +1,35 @@
+# A simulated direct-to-consumer clothing company.
+org: Kapas & Co.
+
+roles:
+  board:   {mandate: "Set goals and approve risky actions", human: true}
+  ceo:     {mandate: "Break goals into departmental objectives"}
+  coo:     {mandate: "Run day-to-day operations"}
+  cfo:     {mandate: "Allocate budgets and own finance reports"}
+  analyst: {mandate: "Prepare finance documents", produces: [expense_report]}
+  auditor: {mandate: "Verify work independently"}
+
+links:
+  - {from: board,   to: ceo,     type: delegate}
+  - {from: ceo,     to: coo,     type: delegate}
+  - {from: ceo,     to: cfo,     type: delegate}
+  - {from: cfo,     to: analyst, type: delegate}
+  - {from: coo,     to: cfo,     type: advise}
+  - {from: auditor, to: analyst, type: verify_reject}
+  - {from: board,   to: cfo,     type: approve}
+
+# cost is the price of one attempt in paise; both columns are illustrative
+tiers:
+  - {name: small,  cost: 5,   pass_rate: 0.60}
+  - {name: medium, cost: 40,  pass_rate: 0.85}
+  - {name: large,  cost: 300, pass_rate: 0.95}
+
+risk:
+  report.read: 0
+  report.save: 1
+  email.draft: 2
+  email.send: 3
+  payment.release: 3
+
+approvers: {3: board}
+limits: {max_reports: 7, max_loops: 2}

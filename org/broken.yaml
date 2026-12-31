@@ -1,0 +1,13 @@
+# Deliberately wrong: used to show what the compiler rejects.
+org: Broken Co.
+roles:
+  ceo: {mandate: "Lead"}
+  cfo: {mandate: "Finance"}
+links:
+  - {from: ceo, to: cfo, type: delegate}
+  - {from: cfo, to: ceo, type: delegate}
+  - {from: ceo, to: cmo, type: delegate}
+tiers:
+  - {name: small, cost: 5, pass_rate: 0.60}
+risk: {payment.release: 3}
+approvers: {3: ceo}
